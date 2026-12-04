@@ -1,15 +1,20 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1d">
+<meta name="description" content="Portfolio of Parikshit Koli — Data Analyst, MCA Student and Developer.">
 <title>Parikshit Koli – Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0f1d; --surface:rgba(255,255,255,.045); --line:rgba(255,255,255,.1); --ink:#e9eefb; --muted:#9aa7c2;
-  --accent:#5eead4; --accent-ink:#04201c; --blob:#7c6cf0; --nav:rgba(10,15,29,.72);
+  --accent:#5eead4; --accent-ink:#04201c; --blob:#7c6cf0; --nav:rgba(10,15,29,.76);
   color-scheme:dark; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));height:100%}
@@ -27,7 +32,7 @@ a{color:inherit}
 .bg i:nth-child(2){width:380px;height:380px;background:var(--blob);bottom:-140px;left:-120px;animation:float 20s ease-in-out infinite alternate-reverse}
 @keyframes float{to{transform:translate3d(-40px,50px,0)}}
 
-header{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:21}
 .bar{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none}
@@ -41,16 +46,24 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 
 main{position:relative;z-index:1}
 section{max-width:1120px;margin:0 auto;padding:88px 24px 8px}
-.h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:8px}
+.h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:8px;letter-spacing:-.025em}
 .sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
 
-#home{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:48px}
-.hello{color:var(--accent);font-weight:500;margin:0 0 10px}
-h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.02em}
-.type{font:500 clamp(18px,2.6vw,26px) "Bricolage Grotesque",sans-serif;margin:16px 0 18px;min-height:1.4em}
+/* Hero layout and professional portrait */
+#home{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:55px;padding-bottom:55px}
+.hero-layout{width:100%;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(35px,7vw,90px)}
+.profile-container{display:flex;justify-content:center;align-items:center}
+.profile-glass{position:relative;width:min(100%,380px);padding:10px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.17);box-shadow:0 25px 70px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .35s ease,box-shadow .35s ease}
+.profile-glass:hover{transform:translateY(-7px);box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 35px rgba(94,234,212,.12)}
+.profile-glass::before{content:"";position:absolute;inset:-1px;border-radius:30px;border:1px solid rgba(94,234,212,.3);pointer-events:none}
+.profile-img{width:100%;height:440px;display:block;object-fit:cover;object-position:center 28%;border-radius:23px}
+.hero-content{min-width:0}
+.hero-content .hello{display:inline-block;padding:7px 15px;border-radius:30px;border:1px solid rgba(94,234,212,.25);background:rgba(94,234,212,.08);margin:0 0 18px;color:var(--accent);font-weight:500}
+.hero-content h1{font-size:clamp(40px,5.5vw,76px);letter-spacing:-.045em;line-height:1.05;overflow-wrap:anywhere}
+.type{font:500 clamp(18px,2.6vw,26px) "Bricolage Grotesque",sans-serif;margin:18px 0;color:var(--accent);min-height:1.4em}
 .caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.intro{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.intro{color:var(--muted);max-width:62ch;margin:0 0 28px;line-height:1.85}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -60,8 +73,8 @@ h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.02em}
 .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .2s,background .2s,color .2s}
 .ic:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-3px) rotate(-6deg)}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.5)}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.12);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.4)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .badge{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(94,234,212,.12);color:var(--accent);margin-bottom:12px}
 .card h3{font-size:19px;margin-bottom:6px}
@@ -71,18 +84,15 @@ h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.02em}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .fact{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:500;font-size:14.5px}
 .fact .i{color:var(--accent);width:20px;height:20px}
-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.03)}
 .card.hl{border-color:var(--accent)}
-
 .tl{position:relative;padding-left:28px;border-left:2px solid var(--line)}
 .tl::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(94,234,212,.15)}
 .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .date{color:var(--accent);font-size:14px;font-weight:500}
 .card ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
 .edu{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-
 .proj{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .proj .card{display:flex;flex-direction:column}
 .proj .wide{grid-column:1/-1}
@@ -94,32 +104,51 @@ h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.02em}
 .ghb .i{width:22px;height:22px}
 .repo{margin-top:auto;padding-top:14px;font-size:14px;color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
 .repo:hover{text-decoration:underline}
-
 .certs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .cert{display:flex;gap:14px;align-items:center}
 .cert .badge{margin:0}
 .cert b{font-weight:600}
-
 .contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .contact a.card{text-decoration:none;display:flex;gap:14px;align-items:center;overflow-wrap:anywhere}
 .contact .badge{margin:0}
 footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:14px;padding:56px 24px 40px}
 .top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:none;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
 .top.show{opacity:1;pointer-events:auto;transform:none}
-
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.js .rv.in{opacity:1;transform:none}
 
-@media (max-width:860px){
+@media(max-width:860px){
   .burger{display:block}
   nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);display:none}
   nav.open{display:block}
   nav ul{flex-direction:column;padding:8px 24px 16px}
+  .hero-layout{grid-template-columns:1fr;gap:40px;text-align:center}
+  #home{min-height:auto;padding-top:65px}
+  .profile-glass{width:min(75%,340px)}
+  .profile-img{height:390px}
+  .hero-content .intro{margin-left:auto;margin-right:auto}
+  .hero-content .cta,.hero-content .soc{justify-content:center}
   .about{grid-template-columns:1fr}
 }
-@media (max-width:420px){.facts{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-@media print{.bg,header,.top,.cta,.soc{display:none}body,:root{background:#fff;color:#000;--ink:#000;--muted:#333;--surface:#fff;--line:#bbb;--accent:#0f766e}.card{backdrop-filter:none;break-inside:avoid}.js .rv{opacity:1;transform:none}#home{min-height:0}}
+@media(max-width:480px){
+  .facts{grid-template-columns:1fr}
+  #home{padding-left:20px;padding-right:20px}
+  .profile-glass{width:min(85%,290px)}
+  .profile-img{height:340px}
+  .hero-content h1{font-size:43px}
+  .hero-content .type{font-size:19px}
+  section:not(#home){padding-top:75px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media print{
+  .bg,header,.top,.cta,.soc{display:none}
+  body,:root{background:#fff;color:#000;--ink:#000;--muted:#333;--surface:#fff;--line:#bbb;--accent:#0f766e}
+  .card{backdrop-filter:none;break-inside:avoid}
+  .js .rv{opacity:1;transform:none}
+  #home{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -164,18 +193,27 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 
 <main>
 <section id="home">
-  <p class="hello">Hi, I am</p>
-  <h1>PARIKSHIT KOLI</h1>
-  <p class="type" aria-label="Data Analyst | MCA Student | Developer"><span id="typed" aria-hidden="true">Data Analyst | MCA Student | Developer</span><span class="caret" aria-hidden="true"></span></p>
-  <p class="intro">I work with SQL, Python, DBMS, Data Modeling and dashboards, and I built an AI Automated Health Monitoring System covering database design, data preprocessing and dashboard UI. I also have hands-on full stack experience with the MERN stack.</p>
-  <div class="cta">
-    <a class="btn p" href="#projects"><svg class="i"><use href="#folder"/></svg>View My Projects</a>
-    <button class="btn" id="resume" type="button"><svg class="i"><use href="#dl"/></svg>Download Resume</button>
-    <a class="btn" href="#contact"><svg class="i"><use href="#mail"/></svg>Contact Me</a>
-  </div>
-  <div class="soc">
-    <a class="ic" href="https://github.com/Parikshit-269" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="i f"><use href="#gh"/></svg></a>
-    <a class="ic" href="mailto:parikshitkoli75@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
+  <div class="hero-layout">
+    <div class="profile-container">
+      <div class="profile-glass">
+        <img src="parikshitimage.webp" alt="Parikshit Koli - Professional Profile" class="profile-img" fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero-content">
+      <p class="hello">Hi, I am</p>
+      <h1>PARIKSHIT KOLI</h1>
+      <p class="type" aria-label="Data Analyst | MCA Student | Developer"><span id="typed" aria-hidden="true">Data Analyst | MCA Student | Developer</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro">I work with SQL, Python, DBMS, Data Modeling and dashboards, and I built an AI Automated Health Monitoring System covering database design, data preprocessing and dashboard UI. I also have hands-on full stack experience with the MERN stack.</p>
+      <div class="cta">
+        <a class="btn p" href="#projects"><svg class="i"><use href="#folder"/></svg>View My Projects</a>
+        <button class="btn" id="resume" type="button"><svg class="i"><use href="#dl"/></svg>Download Resume</button>
+        <a class="btn" href="#contact"><svg class="i"><use href="#mail"/></svg>Contact Me</a>
+      </div>
+      <div class="soc">
+        <a class="ic" href="https://github.com/Parikshit-269" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="i f"><use href="#gh"/></svg></a>
+        <a class="ic" href="mailto:parikshitkoli75@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -248,14 +286,12 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Scikit-learn</span><span class="chip">Streamlit</span><span class="chip">SQLite</span><span class="chip">Streamlit Cloud</span><span class="chip">GitHub</span></div>
     </article>
-
     <article class="card rv">
       <div class="ptop"><div class="l"><div class="badge"><svg class="i"><use href="#globe"/></svg></div><h3>Webclient Assessment</h3></div>
         <a class="ghb" href="https://github.com/Parikshit-269/Webclient-Assesment" target="_blank" rel="noopener" aria-label="Webclient Assessment on GitHub" title="Webclient Assessment on GitHub"><svg class="i f"><use href="#gh"/></svg></a></div>
       <p class="muted" style="margin:0">Source code and details are available in the GitHub repository.</p>
       <a class="repo" href="https://github.com/Parikshit-269/Webclient-Assesment" target="_blank" rel="noopener">github.com/Parikshit-269/Webclient-Assesment</a>
     </article>
-
     <article class="card rv">
       <div class="ptop"><div class="l"><div class="badge"><svg class="i"><use href="#bell"/></svg></div><h3>NoticeIQ</h3></div>
         <a class="ghb" href="https://github.com/Parikshit-269/NoticeIQ" target="_blank" rel="noopener" aria-label="NoticeIQ on GitHub" title="NoticeIQ on GitHub"><svg class="i f"><use href="#gh"/></svg></a></div>
@@ -318,3 +354,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 </script>
 </body>
 </html>
+'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} ({len(html):,} characters)")
